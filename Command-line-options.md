@@ -33,3 +33,31 @@ Aligners include aligner and mapper.
 ||--minimum=MINIMUM_SCORE | Float. Sets the minimal score that initiates a backtrace. Do not set this very low: output may be flooded by hits.|
 ||--llimit=LOWER_LIMIT_SCORE |Float. Sets the lower limit for the maximum score which will be used to report a hit. pyPaSWAS will then also report hits with a score lowerLimitScore * highest hit score. Set to <= 1.0.|
 | |--customMatrix=CUSTOM_MATRIX |The custom matrix that should be used |
+
+### Options for filtering the output
+    
+| Short option | Long option | description |
+| ------------ | ----------- | ----------- |
+| | --filter_factor=FILTER_FACTOR | The filter factor to be used. Reports only hits within  filterFactor * highest possible score * length shortest sequence (or: defines lowest value of the reported relative score). Set to <= 1.0 |
+| |   --query_coverage=QUERY_COVERAGE | Minimum query coverage. Set to <= 1.0 |
+| |    --query_identity=QUERY_IDENTITY | Minimum query identity. Set to <= 1.0 |
+| |   --relative_score=RELATIVE_SCORE | Minimum relative score, defined by the alignment score divided by the length of the shortest of the two sequences. Set to <= highest possible score, for example 5.0 in case of DNA |
+|  |  --base_score=BASE_SCORE | Minimum base score, defined by the alignment score divided by the length of the alignment (including gaps). Set to <= highest possible score, for example 5.0 in case of DNA |
+
+### Options related to Composition based read mapper (**experimental**)
+
+| Short option | Long option | description |
+| ------------ | ----------- | ----------- |
+|| --maximum_distance=MAXIMUM_DISTANCE | Maximum distance in composition for a position to be considered a seed |
+
+### Options that affect the usage and settings of the parallel devices
+| Short option | Long option | description |
+| ------------ | ----------- | ----------- |
+|| --device=DEVICE_NUMBER | The device on which the computations will be performed. This should be an integer. |
+||--limit_length=LIMIT_LENGTH | Length of the longest sequence  in characters to be read from file. Lower this when memory of GPU is low. |
+||--max_genome_length=MAX_GENOME_LENGTH |Deprecated. Defaults to 200000|
+||--recompile=RECOMPILE| Recompile CUDA code? Set to F(alse) when sequences are of similar length: much faster.|
+||--sequence_step=SEQUENCE_STEP|Number of sequences read from file 2 before                         processing. Handy when processing NGS files.|
+||--query_step=QUERY_STEP | Number of sequences read from file 1 before processing. Handy when processing NGS files.|
+|| --short_sequences=SHORT_SEQUENCES | Set to T(true) when aligning short sequences (trimming?) to maximize memory usage.|
+
