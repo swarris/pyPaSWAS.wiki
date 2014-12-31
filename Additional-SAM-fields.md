@@ -16,7 +16,10 @@ The SAM output contains several additional fields. These fields can be used for 
 
 ### Examples
 Filtering based on these fields with tools such as grep are relatively easy. For example to get all hits with a high relative score:
+
 grep 'RS:f:4\.[5-9]' hits.sam 
+
 Or to get all hits with a score of 1000 or higher:
+
 grep 'AS:i:[0-9]\{4,6\}' hits.sam
    
