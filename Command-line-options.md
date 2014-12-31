@@ -18,3 +18,18 @@ against all sequences in FILE_2. Both files should be in the fasta format.
 | -2 FILETYPE2 | --filetype2=FILETYPE2  | File type of the second file. See bioPython IO for available options |
 | -O OVERRIDE_OUTPUT | --override_output=OVERRIDE_OUTPUT | When output file exists, override it (T/F) |
 | -c CONFIG_FILE| --configfile=CONFIG_FILE | Give settings using configuration file|
+
+### Options that affect the alignment.
+Aligners include aligner and mapper.
+
+| Short option | Long option | description |
+| ------------ | ----------- | ----------- |
+|-G GAP_SCORE | | Float. Penalty for a gap |
+| -M MATRIX_NAME | --matrixname=MATRIX_NAME | The scoring to be used. Valid options are "DNA-RNA",       "BASIC" and "CUSTOM" |
+|-q MISMATCH_SCORE | --mismatch_score=MISMATCH_SCORE | Float. Penalty for mismatch |
+| -r MATCH_SCORE | --match_score=MATCH_SCORE | Float. Reward for match |
+| | --any=ANY_SCORE |    Float. Score for a character which is neither in the  nucleotide list ("ACGTU"), nor equal to the anyNucleotide character ("N"). Only relevant for use with the DNA-RNA scoring type.|
+|| --other=OTHER_SCORE | Float. Score if the anyNucleotide character ("N") is present in either query or subject. Only relevant for use with the DNA-RNA scoring type. |
+||--minimum=MINIMUM_SCORE | Float. Sets the minimal score that initiates a backtrace. Do not set this very low: output may be flooded by hits.|
+||--llimit=LOWER_LIMIT_SCORE |Float. Sets the lower limit for the maximum score which will be used to report a hit. pyPaSWAS will then also report hits with a score lowerLimitScore * highest hit score. Set to <= 1.0.|
+| |--customMatrix=CUSTOM_MATRIX |The custom matrix that should be used |
