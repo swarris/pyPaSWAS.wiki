@@ -4,3 +4,5 @@ This wiki shows all the command line options and a detailed descriptions of the 
 * [Trimmer](https://github.com/swarris/pyPaSWAS/wiki/Trimmer)
 * [Additional SAM fields](https://github.com/swarris/pyPaSWAS/wiki/Additional-SAM-fields)
 * [How to use a custom scorings matrix](https://github.com/swarris/pyPaSWAS/wiki/Matrix)
+* [ComBaR Indexer (experimental)](https://github.com/swarris/pyPaSWAS/wiki/ComBaR:Indexer)
+* [ComBaR Mapper (experimental)](https://github.com/swarris/pyPaSWAS/wiki/ComBaR:Mapper)
