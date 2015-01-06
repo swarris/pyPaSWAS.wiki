@@ -8,4 +8,4 @@ It with create an index file for each different length of the sequences in _cont
 ### Running in parallel
 There are two ways of running the indexer in parallel. You can for example split up the _contigs.fa_ into several files and run these in parallel. With very large reference sequences, for example with human or dog genomes, it is recommended to put each chromosome in a separate file and process these in parallel. 
 For example:
-* ls reference_chr*.fa | xargs -P 8 -I{} python  pypaswas.py --program=indexer contigs.fa {}
+* ls refs/reference_chr*.fa | xargs -P 8 -I{} python  pypaswas.py --program=indexer contigs.fa {}
