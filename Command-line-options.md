@@ -53,9 +53,9 @@ Aligners include aligner and mapper.
 ### Options that affect the usage and settings of the parallel devices
 | Short option | Long option | description |
 | ------------ | ----------- | ----------- |
-||--device_type=[CPU|GPU|ACCELARATOR]|Selects basic device type. GPU is more fine grained than CPU/ACCELARATOR version in the OpenCL implementation|
-||--platform_name=[Intel|NVIDIA]|Selects platform.|
-||--framework=[opencl|CUDA]|Selects either OpenCL or CUDA support. CUDA is only available for NVIDIA GPUs|
+||--device_type=[CPU,GPU,ACCELARATOR]|Selects basic device type. GPU is more fine grained than CPU/ACCELARATOR version in the OpenCL implementation|
+||--platform_name=[Intel,NVIDIA]|Selects platform.|
+||--framework=[opencl,CUDA]|Selects either OpenCL or CUDA support. CUDA is only available for NVIDIA GPUs|
 ||--device=DEVICE_NUMBER | The device on which the computations will be performed. This should be an integer. |
 ||--limit_length=LIMIT_LENGTH | Length of the longest sequence  in characters to be read from file. Lower this when memory of GPU is low. |
 ||--max_genome_length=MAX_GENOME_LENGTH |Deprecated. Defaults to 200000|
