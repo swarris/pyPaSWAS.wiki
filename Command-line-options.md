@@ -44,11 +44,6 @@ Aligners include aligner and mapper.
 | |   --relative_score=RELATIVE_SCORE | Minimum relative score, defined by the alignment score divided by the length of the shortest of the two sequences. Set to <= highest possible score, for example 5.0 in case of DNA |
 |  |  --base_score=BASE_SCORE | Minimum base score, defined by the alignment score divided by the length of the alignment (including gaps). Set to <= highest possible score, for example 5.0 in case of DNA |
 
-### Options related to Composition based read mapper (**experimental**)
-
-| Short option | Long option | description |
-| ------------ | ----------- | ----------- |
-|| --maximum_distance=MAXIMUM_DISTANCE | Maximum distance in composition for a position to be considered a seed |
 
 ### Options that affect the usage and settings of the parallel devices
 | Short option | Long option | description |
@@ -57,6 +52,8 @@ Aligners include aligner and mapper.
 ||--platform_name=[Intel,NVIDIA]|Selects platform.|
 ||--framework=[opencl,CUDA]|Selects either OpenCL or CUDA support. CUDA is only available for NVIDIA GPUs|
 ||--device=DEVICE_NUMBER | The device on which the computations will be performed. This should be an integer. |
+||--number_of_compute_units | Number of compute units to use (openCL only). Will not work on every device, recommended for CPU only. Set this 1 to use a single core on the device for example. This should be an integer. |
+||--sub_device=DEVICE_NUMBER | The sub_device on which the computations will be performed (OpenCL only). Only used when number_of_compute_units > 0. This should be an integer. |
 ||--limit_length=LIMIT_LENGTH | Length of the longest sequence  in characters to be read from file. Lower this when memory of GPU is low. |
 ||--max_genome_length=MAX_GENOME_LENGTH |Deprecated. Defaults to 200000|
 ||--recompile=RECOMPILE| Recompile CUDA code? Set to F(alse) when sequences are of similar length: much faster.|
