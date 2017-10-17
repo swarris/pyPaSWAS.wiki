@@ -85,7 +85,7 @@ for i in `ls data/*fasta_*.fasta`; do echo $i; \
 
 # Gap extension penalty
 
-To test performance of your computer using a gap extension penalty, add, for example, _-g -3_ to each of the lines above. 
+To test performance of your computer using a gap extension penalty, add, for example, _-g -1_ to each of the lines above. 
 
 # R Markdown reports
 
