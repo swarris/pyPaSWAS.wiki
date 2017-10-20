@@ -52,6 +52,7 @@ Aligners include aligner and mapper.
 ||--platform_name=[Intel,NVIDIA]|Selects platform.|
 ||--framework=[opencl,CUDA]|Selects either OpenCL or CUDA support. CUDA is only available for NVIDIA GPUs|
 ||--device=DEVICE_NUMBER | The device on which the computations will be performed. This should be an integer. |
+||--maximum_memory_usage=MEM_USAGE | Fraction (<= 1.0) of available device memory to use. Useful when several pyPaSWAS applications are running. | 
 ||--number_of_compute_units | Number of compute units to use (openCL only). Will not work on every device, recommended for CPU only. Set this 1 to use a single core on the device for example. This should be an integer. |
 ||--sub_device=DEVICE_NUMBER | The sub_device on which the computations will be performed (OpenCL only). Only used when number_of_compute_units > 0. This should be an integer. |
 ||--limit_length=LIMIT_LENGTH | Length of the longest sequence  in characters to be read from file. Lower this when memory of GPU is low. |
