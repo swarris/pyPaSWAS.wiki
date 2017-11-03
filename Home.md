@@ -2,6 +2,7 @@ This wiki shows all the command line options and a detailed descriptions of the 
 * [Command line options](https://github.com/swarris/pyPaSWAS/wiki/Command-line-options)
 * [Examples](https://github.com/swarris/pyPaSWAS/wiki/Examples)
 * [Testing of software and hardware](https://github.com/swarris/pyPaSWAS/wiki/Testing)
+* [Docker images](https://github.com/swarris/pyPaSWAS/tree/master/docker)
 * [Standard aligner](https://github.com/swarris/pyPaSWAS/wiki/Aligner)
 * [Trimmer](https://github.com/swarris/pyPaSWAS/wiki/Trimmer)
 * [Additional SAM fields](https://github.com/swarris/pyPaSWAS/wiki/Additional-SAM-fields)
