@@ -4,6 +4,7 @@ This wiki shows all the command line options and a detailed descriptions of the 
 * [Testing of software and hardware](https://github.com/swarris/pyPaSWAS/wiki/Testing)
 * [Docker containers](https://github.com/swarris/pyPaSWAS/tree/master/docker)
 * [Standard aligner](https://github.com/swarris/pyPaSWAS/wiki/Aligner)
+* [PacBio long read demultiplexing](https://github.com/swarris/pyPaSWAS/wiki/Demultiplexing)
 * [Trimmer](https://github.com/swarris/pyPaSWAS/wiki/Trimmer)
 * [Additional SAM fields](https://github.com/swarris/pyPaSWAS/wiki/Additional-SAM-fields)
 * [Graph database connection](https://github.com/swarris/pyPaSWAS/wiki/GraphDB)
