@@ -13,21 +13,21 @@ For this experiment we had 10 different fungi barcoded and sequenced using 3 SMR
 
 # SMRTLink demultiplexing
 
-The 10 barcodes were added to the SMRTLink portal and used in demultiplexing. Based on these demultiplexed read sets we were not able to create hybrid assemblies using (Sparse/DBG2OLC)[https://github.com/yechengxi/DBG2OLC]. To see what happened (Canu)[https://github.com/marbl/canu] was used to create a *de novo* assembly of the PacBio data only. The resulting assembly was too big: 60MB versus the expected 45MB.
+The 10 barcodes were added to the SMRTLink portal and used in demultiplexing. Based on these demultiplexed read sets we were not able to create hybrid assemblies using [Sparse/DBG2OLC](https://github.com/yechengxi/DBG2OLC). To see what happened [Canu](https://github.com/marbl/canu) was used to create a *de novo* assembly of the PacBio data only. The resulting assembly was too big: 60MB versus the expected 45MB.
 
 The mummerplot of this Canu-assembly (y-axis) versus the HiSeq-only assembly of the expected organism looks like this:
 
-![Canu assembly versus target species](images/canu_assembly_target.png){:height="500px" width="500px"}
+![Canu assembly versus target species](images/canu_assembly_target.png)
 
 This is a wrong assembly which will become more clear when we compare the Canu assembly with two other strains in the same SMRTCell:
 
-![Canu assembly versus species A](images/canu_assembly_speciesA.png){:height="500px" width="500px"}
+![Canu assembly versus species A](images/canu_assembly_speciesA.png)
  
-![Canu assembly versus species B](images/canu_assembly_speciesB.png){:height="500px" width="500px"}
+![Canu assembly versus species B](images/canu_assembly_speciesB.png)
 
 It appears that the Canu assembly is mix of two other samples in the read set. Hence the demultiplexing mixed up our samples.
 
-#PyPaSWAS demultiplexing
+# PyPaSWAS demultiplexing
 
 The 10 barcodes were aligned to all the subreads from the SMRTCell with pyPaSWAS. As the barcode is attached to the SMRTBell adaptor, the barcode should be at the start or end of the read. The barcode with the highest alignment score with a particular read is selected using the `demultiplex.py` script. This script outputs for each barcode a separate file with the reads and a _notAssigned.fasta_ for the reads with no detectable barcode.
 
@@ -35,17 +35,17 @@ Using one of the samples to create a _de novo_ assembly using Canu we now get an
 
 The mummerplot comparing it to the HiSeq assembly:
 
-![Canu assembly versus target](images/pypaswas_canu.png){:height="500px" width="500px"}
+![Canu assembly versus target](images/pypaswas_canu.png)
 
-The (SPades)[http://bioinf.spbau.ru/spades] hybrid assembly results in an assembly with an n50 of ~2.5MB and looks like this:
+The [SPades](http://bioinf.spbau.ru/spades) hybrid assembly results in an assembly with an n50 of ~2.5MB and looks like this:
 
-![SPades assembly versus target](images/pypaswas_spades.png){:height="500px" width="500px"}
+![SPades assembly versus target](images/pypaswas_spades.png)
 
-#Conclusion
+# Conclusion
 
 We tested pyPaSWAS on several data sets using many different barcode sequences. The results as shown here reproduced for all these data sets: the reads are assigned to the right samples with a very low number of false positives/negatives. 
 
-#Workflow
+# Workflow
 
 The SMRTCells were processed on a single GPU taking about a hour per SMRTCell using the CUDA setup. The recent pyPaSWAS update should make the OpenCL version about 3 times faster. The workflow:
 
